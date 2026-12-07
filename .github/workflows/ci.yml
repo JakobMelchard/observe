@@ -10,17 +10,17 @@ on:
 
 jobs:
   ci:
-    uses: JakobMelchard/.github/.github/workflows/python.yml@300db7253529e4f39ed4af1fc21c7eb39d32bdd0 # v2.8.4
+    uses: JakobMelchard/.github/.github/workflows/python.yml@97e2439fbaec0126e140cf89c2fea8619cd2b685 # v2.8.5
     with:
       python-version: "3.11"
       lint-cmd: "ruff check . && uv run ruff format --check . && uv run mypy"
 
   # Type-checks the browser shim and its node tests (tsc --checkJs, strict). biome lints them in hooks.
   shim:
-    uses: JakobMelchard/.github/.github/workflows/node.yml@300db7253529e4f39ed4af1fc21c7eb39d32bdd0 # v2.8.4
+    uses: JakobMelchard/.github/.github/workflows/node.yml@97e2439fbaec0126e140cf89c2fea8619cd2b685 # v2.8.5
     with:
       check-cmd: npm run typecheck
       lint-cmd: ""
 
   hooks:
-    uses: JakobMelchard/.github/.github/workflows/hooks.yml@300db7253529e4f39ed4af1fc21c7eb39d32bdd0 # v2.8.4
+    uses: JakobMelchard/.github/.github/workflows/hooks.yml@97e2439fbaec0126e140cf89c2fea8619cd2b685 # v2.8.5

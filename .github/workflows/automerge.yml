@@ -8,7 +8,7 @@ permissions: {}
 
 jobs:
   automerge:
-    uses: JakobMelchard/.github/.github/workflows/automerge.yml@300db7253529e4f39ed4af1fc21c7eb39d32bdd0 # v2.8.4
+    uses: JakobMelchard/.github/.github/workflows/automerge.yml@97e2439fbaec0126e140cf89c2fea8619cd2b685 # v2.8.5
     permissions:
       contents: read
       checks: read
