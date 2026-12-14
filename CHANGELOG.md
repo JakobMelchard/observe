@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.8](https://github.com/JakobMelchard/observe/compare/v0.2.7...v0.2.8) (2026-12-14)
+
+
+### Documentation
+
+* **agents:** correct middleware size and test paths ([#120](https://github.com/JakobMelchard/observe/issues/120)) ([e0c0465](https://github.com/JakobMelchard/observe/commit/e0c046531618b691de9cac1e57dcdb5f3cd5cbbd))
+
 ## [0.2.7](https://github.com/JakobMelchard/observe/compare/v0.2.6...v0.2.7) (2026-11-19)
 
 ### Documentation
