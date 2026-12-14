@@ -8,7 +8,7 @@ permissions: {}
 
 jobs:
   release-please:
-    uses: JakobMelchard/.github/.github/workflows/release.yml@97e2439fbaec0126e140cf89c2fea8619cd2b685 # v2.8.5
+    uses: JakobMelchard/.github/.github/workflows/release.yml@188235c5e314da5ed809fa1fd452100c894fdfb6 # v2.8.9
     # melchbot authors the release PR and creates the tag, so pull_request workflows run
     # on the release PR. Its credentials come from Infisical over OIDC.
     # A called workflow cannot be granted more than the caller holds; without
