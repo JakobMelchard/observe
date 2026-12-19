@@ -110,6 +110,13 @@ def test_asgi_serves_shim() -> None:
     assert len(body) > 0
 
 
+def test_asgi_serves_service_worker_with_scope() -> None:
+    start, body = asgi_request("/__observe__/observe.sw.js")
+    assert start["status"] == 200
+    assert (b"Service-Worker-Allowed", b"/") in start["headers"]
+    assert len(body) > 0
+
+
 def test_asgi_feedback_reaches_router() -> None:
     sink = Recorder()
     router.register(sink)
@@ -285,6 +292,13 @@ def test_http_server_serves_shim(http_url: str) -> None:
     status, headers, body = fetch(f"{http_url}/__observe__/observe.js")
     assert status == 200
     assert headers["Content-Type"] == "application/javascript"
+    assert len(body) > 0
+
+
+def test_http_server_serves_service_worker_with_scope(http_url: str) -> None:
+    status, headers, body = fetch(f"{http_url}/__observe__/observe.sw.js")
+    assert status == 200
+    assert headers.get("Service-Worker-Allowed") == "/"
     assert len(body) > 0
 
 
