@@ -113,7 +113,9 @@ def test_asgi_serves_shim() -> None:
 def test_asgi_serves_service_worker_with_scope() -> None:
     start, body = asgi_request("/__observe__/observe.sw.js")
     assert start["status"] == 200
-    assert (b"Service-Worker-Allowed", b"/") in start["headers"]
+    # header names are case-insensitive on the wire, so do not pin the casing
+    headers = {k.lower(): v for k, v in start["headers"]}
+    assert headers.get(b"service-worker-allowed") == b"/"
     assert len(body) > 0
 
 
@@ -298,7 +300,8 @@ def test_http_server_serves_shim(http_url: str) -> None:
 def test_http_server_serves_service_worker_with_scope(http_url: str) -> None:
     status, headers, body = fetch(f"{http_url}/__observe__/observe.sw.js")
     assert status == 200
-    assert headers.get("Service-Worker-Allowed") == "/"
+    headers = {k.lower(): v for k, v in headers.items()}
+    assert headers.get("service-worker-allowed") == "/"
     assert len(body) > 0
 
 
