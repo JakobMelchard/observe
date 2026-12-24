@@ -146,6 +146,7 @@ def test_serve_observe_sw_js(client: Client) -> None:
     resp = client.get("/__observe__/observe.sw.js")
     assert resp.status_code == 200
     assert resp.content_type == "application/javascript"
+    assert resp.headers.get("Service-Worker-Allowed") == "/"
     assert len(resp.data) > 0
 
 
